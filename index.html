@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reza Noel Resume</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="resume-container">
+
+    <!-- بخش چپ -->
+    <div class="left-panel">
+      <div class="profile-card">
+        <img src="img/profile.jpeg" alt="Profile Photo" class="profile-photo">
+        <h2>Reza Tavangar</h2>
+        <p class="role">Mid-Level Django Developer</p>
+
+        <div class="contact">
+          <p><strong>Website:</strong> <a href="https://rezanoel.ir" target="_blank">rezanoel.ir</a></p>
+          <p><strong>Email:</strong> <a href="mailto:rezatavangar112@gmail.com">rezatavangar112@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+989129471382">+98 912 947 1382</a></p>
+        </div>
+
+        <button id="printResume" class="download-btn">Download Resume</button>
+      </div>
+    </div>
+
+    <!-- بخش راست -->
+    <div class="right-panel">
+        <!-- 👇 این بخش در پرینت حذف خواهد شد -->
+        <h1 class="intro-text" align="center">
+          Hi there, I'm 
+          <a href="https://github.com/RezaNoel" target="_blank">Reza Noel</a>
+          <img src="https://github.com/blackcater/blackcater/raw/main/images/Hi.gif" height="32" />
+        </h1>
+
+      <div class="experience-card">
+        <h3>Work Experience</h3>
+
+        <div class="job">
+          <h4>Roomix – Software Team Leader</h4>
+          <p class="time">2024 – Present</p>
+          <p>Leading and mentoring a team of backend and frontend developers, managing project architecture, reviewing code, and ensuring delivery of scalable Django-based applications.</p>
+        </div>
+
+        <div class="job">
+          <h4>Python Instructor – CodeLand Academy</h4>
+          <p class="time">2023 – Present</p>
+          <p>Teaching Python programming and Django framework to students, preparing course materials, and guiding them through hands-on coding projects and real-world applications.</p>
+        </div>
+      </div>
+
+      <div class="stack-bar">
+        <h3>Stack</h3>
+        <div class="stack-icons">
+          <a href="mailto:rezatavangar112@gmail.com" target="_blank" class="stack-item">
+            <img src="img/email.png" alt="Email">
+          </a>
+          <a href="https://www.instagram.com/rezatvg/" target="_blank" class="stack-item">
+            <img src="img/facebook.png" alt="Instagram">
+          </a>
+          <a href="https://github.com/RezaNoel" target="_blank" class="stack-item">
+            <img src="img/github.png" alt="Github">
+          </a>
+          <a href="https://www.linkedin.com/in/rezanoel" target="_blank" class="stack-item">
+            <img src="img/linkedin.png" alt="Linkedin">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // افکت تار شدن هنگام هاور روی عکس
+    const photo = document.querySelector('.profile-photo');
+    const body = document.body;
+
+    photo.addEventListener('mouseenter', () => body.classList.add('blur-bg'));
+    photo.addEventListener('mouseleave', () => body.classList.remove('blur-bg'));
+
+    // دکمه پرینت
+    const printButton = document.getElementById('printResume');
+    printButton.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #0f0f0f;
+  color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* تار شدن زمینه هنگام hover روی عکس */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  backdrop-filter: none;
+  transition: backdrop-filter 0.5s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.blur-bg::before {
+  backdrop-filter: blur(8px);
+}
+
+/* چیدمان اصلی دو ستونه */
+.resume-container {
+  display: flex;
+  background-color: transparent;
+  border-radius: 25px;
+  overflow: hidden;
+  width: 950px;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ستون چپ */
+.left-panel {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* کارت پروفایل */
+.profile-card {
+  background-color: #1a1a1a;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.profile-photo {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  transition: transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+.role {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.contact p {
+  margin: 6px 0;
+}
+
+/* لینک‌ها */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #00bcd4;
+  text-decoration: underline;
+}
+
+/* دکمه دانلود */
+.download-btn {
+  background-color: #222;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin-top: 20px;
+}
+
+.download-btn:hover {
+  background-color: #00bcd4;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+/* ستون راست */
+.right-panel {
+  width: 65%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* کارت تجربه کاری */
+.experience-card {
+  background-color: #1a1a1a;
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.job {
+  margin-bottom: 25px;
+}
+
+.job h4 {
+  color: #fff;
+}
+
+.time {
+  color: #888;
+  font-size: 0.9em;
+}
+
+/* 🎯 نوار Stack */
+.stack-bar {
+  background-color: #1a1a1a;
+  border-radius: 20px;
+  padding: 20px 25px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-bar h3 {
+  margin-bottom: 15px;
+}
+
+/* آیکون‌های استک */
+.stack-icons {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* هر آیکون در یک باکس تیره */
+.stack-item {
+  background-color: #222;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  width: 45px;
+  height: 45px;
+}
+
+.stack-item img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* افکت hover */
+.stack-item:hover {
+  background-color: #00bcd4;
+  transform: translateY(-3px);
+}
+.stack-item:hover img {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* -------------------------- */
+/* 🎯 ریسپانسیو برای موبایل */
+/* -------------------------- */
+@media (max-width: 768px) {
+
+  body {
+    overflow-y: auto;
+    height: auto;
+    padding: 20px;
+  }
+
+  .resume-container {
+    flex-direction: column; /* ستون‌ها زیر هم */
+    width: 100%;
+    gap: 15px;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+  }
+
+  .profile-card,
+  .experience-card,
+  .stack-bar {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  }
+
+  .profile-photo {
+    border-radius: 10px;
+    width: 80%;
+    margin: 0 auto 15px;
+  }
+
+  .download-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .role {
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .time {
+    font-size: 0.85rem;
+  }
+
+  .stack-item {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+
+  .stack-item img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .stack-icons {
+    justify-content: center;
+  }
+}
+
+/* ========================== */
+/* 🎯 حالت پرینت (بدون سایه) */
+/* ========================== */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    height: auto;
+  }
+
+  .resume-container {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .profile-card,
+  .experience-card,
+  .stack-bar {
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #ddd;
+  }
+
+  .download-btn,
+  .intro-text {
+    display: none !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  .profile-photo {
+    border-radius: 10px;
+    max-width: 100%;
+  }
+
+  .profile-card,
+  .experience-card,
+  .stack-bar {
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+}
